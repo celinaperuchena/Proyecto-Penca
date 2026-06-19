@@ -1,0 +1,868 @@
+\documentclass[12pt,a4paper]{article}
+
+% ============================================================
+%  PAQUETES
+% ============================================================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{positioning, arrows.meta, shapes.geometric}
+\usepackage{longtable}
+\usepackage{caption}
+\usepackage{tocloft}
+
+% ============================================================
+%  COLORES (paleta del proyecto)
+% ============================================================
+\definecolor{verdeMundial}{HTML}{1B5E3B}
+\definecolor{verdeMid}{HTML}{2E7D52}
+\definecolor{doradoMundial}{HTML}{D4AA00}
+\definecolor{rojoMundial}{HTML}{C0392B}
+\definecolor{grisTexto}{HTML}{5A6070}
+\definecolor{fondoCodigo}{HTML}{F7F8FA}
+
+% ============================================================
+%  CONFIGURACIÓN DE LISTINGS (código fuente)
+% ============================================================
+\lstdefinestyle{python}{
+    language=Python,
+    backgroundcolor=\color{fondoCodigo},
+    basicstyle=\ttfamily\footnotesize,
+    keywordstyle=\color{verdeMundial}\bfseries,
+    stringstyle=\color{rojoMundial},
+    commentstyle=\color{grisTexto}\itshape,
+    numberstyle=\tiny\color{grisTexto},
+    numbers=left,
+    frame=single,
+    rulecolor=\color{black!20},
+    breaklines=true,
+    showstringspaces=false,
+    tabsize=4,
+    captionpos=b
+}
+
+\lstdefinestyle{sql}{
+    language=SQL,
+    backgroundcolor=\color{fondoCodigo},
+    basicstyle=\ttfamily\footnotesize,
+    keywordstyle=\color{verdeMid}\bfseries,
+    stringstyle=\color{rojoMundial},
+    commentstyle=\color{grisTexto}\itshape,
+    numberstyle=\tiny\color{grisTexto},
+    numbers=left,
+    frame=single,
+    rulecolor=\color{black!20},
+    breaklines=true,
+    showstringspaces=false,
+    tabsize=2,
+    captionpos=b
+}
+
+\lstdefinestyle{html}{
+    language=HTML,
+    backgroundcolor=\color{fondoCodigo},
+    basicstyle=\ttfamily\footnotesize,
+    keywordstyle=\color{verdeMundial}\bfseries,
+    stringstyle=\color{rojoMundial},
+    commentstyle=\color{grisTexto}\itshape,
+    numbers=left,
+    numberstyle=\tiny\color{grisTexto},
+    frame=single,
+    rulecolor=\color{black!20},
+    breaklines=true,
+    showstringspaces=false,
+    tabsize=2
+}
+
+% ============================================================
+%  ENCABEZADOS Y PIE DE PÁGINA
+% ============================================================
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\fancyhead[L]{\small Penca del Mundial 2026}
+\fancyhead[R]{\small\thepage}
+\fancyfoot[C]{\small Proyecto de Computación en Equipos}
+
+% ============================================================
+%  TÍTULOS DE SECCIÓN PERSONALIZADOS
+% ============================================================
+\titleformat{\section}
+  {\normalfont\Large\bfseries\color{verdeMundial}}
+  {\thesection}{1em}{}
+\titleformat{\subsection}
+  {\normalfont\large\bfseries\color{verdeMid}}
+  {\thesubsection}{1em}{}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=verdeMid,
+    citecolor=verdeMid,
+    urlcolor=verdeMid,
+    pdftitle={Penca del Mundial 2026 - Sistema de Gestión},
+    pdfauthor={Celina Peruchena, Juliana De León, Lautaro Ferraro, Benjamín Olivaro}
+}
+
+% ============================================================
+%  DOCUMENTO
+% ============================================================
+\begin{document}
+
+% ─────────────── PORTADA ───────────────
+\begin{titlepage}
+\centering
+\vspace*{1cm}
+
+{\Large \textbf{Computación en Equipos}}\\[0.3cm]
+{\large Proyecto Académico Integrador}
+
+\vspace{2cm}
+
+\begin{tikzpicture}
+\node[fill=verdeMundial, text=doradoMundial, font=\Huge\bfseries,
+      inner sep=18pt, rounded corners=4pt] {⚽ \, PENCA DEL MUNDIAL 2026};
+\end{tikzpicture}
+
+\vspace{1cm}
+
+{\Large \textbf{Sistema de Gestión de Pronósticos y Clasificación}}
+
+\vspace{0.5cm}
+
+{\large\color{grisTexto} Registro de participantes \;\textbullet\; Pronósticos \;\textbullet\; \\
+Cálculo automático de puntajes \;\textbullet\; Clasificación en tiempo real}
+
+\vspace{2.5cm}
+
+{\large \textbf{Integrantes del equipo}}
+
+\vspace{0.5cm}
+
+\begin{tabular}{c}
+Celina Peruchena \\[4pt]
+Juliana De León \\[4pt]
+Lautaro Ferraro \\[4pt]
+Benjamín Olivaro
+\end{tabular}
+
+\vspace{2.5cm}
+
+{\large \textbf{Cliente:} Penca del Mundial}
+
+\vspace{0.3cm}
+
+{\large \textbf{Fecha de entrega:} 20 de junio de 2026}
+
+\vfill
+
+{\small Tecnologías utilizadas: Excel \,\textbullet\, MySQL \,\textbullet\, Python \,\textbullet\, \\
+HTML/CSS/JavaScript \,\textbullet\, GitHub \,\textbullet\, LaTeX \,\textbullet\, Inteligencia Artificial}
+
+\end{titlepage}
+
+% ─────────────── ÍNDICE ───────────────
+\tableofcontents
+\thispagestyle{empty}
+\newpage
+
+% ============================================================
+\section{Introducción}
+% ============================================================
+
+El Mundial de la FIFA 2026, a disputarse en Estados Unidos, Canadá y México,
+reúne por primera vez a 48 selecciones y populariza nuevamente la tradición
+de organizar \textbf{pencas} entre grupos de amigos, familiares o compañeros
+de trabajo: competencias informales donde cada participante pronostica el
+resultado de los partidos y acumula puntos según la precisión de sus
+predicciones.
+
+Tradicionalmente estas pencas se gestionan con planillas de papel o
+documentos de Excel compartidos por correo electrónico, lo que genera
+problemas de actualización, errores de cálculo manual y falta de
+transparencia sobre quién va liderando la clasificación en cada momento.
+
+Este proyecto, desarrollado para la materia \textit{Computación en
+Equipos}, presenta una solución de software completa que digitaliza y
+automatiza todo el proceso: desde el registro de participantes hasta el
+cálculo de puntajes y la visualización de una clasificación actualizada
+en tiempo real, combinando una planilla Excel inicial, una base de datos
+relacional en MySQL, un backend en Python y una interfaz web accesible
+desde cualquier navegador.
+
+\subsection{Motivación}
+
+El equipo eligió este problema porque combina, en un solo proyecto, todas
+las herramientas vistas durante el curso: hojas de cálculo con fórmulas,
+diseño de bases de datos relacionales, programación estructurada en
+Python, desarrollo de interfaces web, control de versiones colaborativo
+y documentación técnica formal. Además, al tratarse de un sistema que el
+propio equipo puede usar durante el Mundial 2026, permite validar el
+software con datos y usuarios reales.
+
+\newpage
+
+% ============================================================
+\section{Análisis del Sistema}
+% ============================================================
+
+\subsection{Descripción del problema}
+
+Un grupo de personas desea participar en una penca del Mundial FIFA 2026,
+donde cada integrante pronostica el resultado de los partidos. No existe
+actualmente un sistema automatizado que registre participantes, almacene
+los pronósticos, calcule los puntajes según reglas predefinidas y muestre
+una clasificación transparente y actualizada para todos.
+
+\subsection{Objetivo general}
+
+Desarrollar un sistema de software integrado que permita gestionar de
+manera automatizada una penca del Mundial FIFA 2026, abarcando el registro
+de participantes y partidos, la captura de pronósticos, el cálculo
+automático de puntajes y la visualización de una clasificación
+actualizada.
+
+\subsection{Objetivos específicos}
+
+\begin{itemize}[leftmargin=1.2cm]
+  \item Diseñar una planilla Excel (versión 1) con fórmulas que calculen
+        puntajes y clasificación automáticamente.
+  \item Diseñar e implementar una base de datos MySQL con el modelo
+        relacional completo del sistema.
+  \item Desarrollar un programa en Python que gestione participantes,
+        partidos y pronósticos utilizando estructuras de datos (listas,
+        diccionarios).
+  \item Construir una interfaz web en HTML/CSS/JavaScript con formularios
+        de pronósticos y tabla de posiciones.
+  \item Proponer e implementar funcionalidades de Inteligencia Artificial
+        de apoyo a los usuarios.
+  \item Documentar el proyecto completo en LaTeX y gestionar el código
+        fuente de forma colaborativa en GitHub.
+\end{itemize}
+
+\subsection{Alcance del proyecto}
+
+\textbf{Incluye:}
+\begin{itemize}[leftmargin=1.2cm]
+  \item Fase de grupos completa del Mundial 2026 (48 partidos).
+  \item Registro de participantes ilimitado.
+  \item Sistema de puntuación por tramos: resultado exacto, diferencia de
+        gol y ganador/empate.
+  \item Ranking en tiempo real y reportes estadísticos.
+\end{itemize}
+
+\textbf{No incluye:}
+\begin{itemize}[leftmargin=1.2cm]
+  \item Manejo de dinero o pagos dentro de la penca.
+  \item Aplicación móvil nativa (solo interfaz web responsiva).
+\end{itemize}
+
+\subsection{Requisitos funcionales}
+
+\begin{longtable}{p{1.5cm}p{12.5cm}}
+\toprule
+\textbf{Código} & \textbf{Descripción} \\
+\midrule
+\endhead
+RF-01 & El sistema debe permitir registrar participantes con nombre, correo y contraseña. \\
+RF-02 & El sistema debe cargar los partidos de la fase de grupos del Mundial 2026. \\
+RF-03 & Cada participante puede ingresar su pronóstico antes de que comience el partido. \\
+RF-04 & El sistema debe calcular automáticamente los puntajes según el resultado real. \\
+RF-05 & El sistema debe mostrar una tabla de posiciones actualizada. \\
+RF-06 & El sistema debe permitir consultar el historial de pronósticos por participante. \\
+RF-07 & El sistema debe permitir al administrador ingresar los resultados reales. \\
+\bottomrule
+\end{longtable}
+
+\subsection{Requisitos no funcionales}
+
+\begin{longtable}{p{1.5cm}p{12.5cm}}
+\toprule
+\textbf{Código} & \textbf{Descripción} \\
+\midrule
+\endhead
+RNF-01 & La interfaz web debe cargar en menos de 3 segundos en banda ancha. \\
+RNF-02 & La base de datos debe soportar al menos 1000 participantes. \\
+RNF-03 & El sistema debe mantener integridad referencial en todas las operaciones. \\
+RNF-04 & Las contraseñas deben almacenarse cifradas (hash SHA-256). \\
+RNF-05 & El código Python debe seguir las convenciones de estilo PEP 8. \\
+RNF-06 & La interfaz debe ser responsiva y funcionar en dispositivos móviles. \\
+\bottomrule
+\end{longtable}
+
+\subsection{Casos de uso}
+
+\begin{itemize}[leftmargin=1.2cm]
+  \item \textbf{CU-01 · Registrar participante.} Actor: usuario anónimo.
+        Flujo: ingresa nombre, correo y contraseña; el sistema valida y
+        crea la cuenta.
+  \item \textbf{CU-02 · Ingresar pronóstico.} Actor: participante
+        registrado. Precondición: el partido no inició. Flujo: selecciona
+        partido, ingresa marcador, confirma.
+  \item \textbf{CU-03 · Registrar resultado real.} Actor: administrador.
+        Precondición: partido finalizado. Flujo: ingresa marcador real;
+        el sistema calcula los puntajes automáticamente.
+  \item \textbf{CU-04 · Consultar clasificación.} Actor: cualquier
+        usuario. Flujo: accede a la página de ranking y visualiza la
+        tabla de posiciones.
+  \item \textbf{CU-05 · Generar reporte.} Actor: participante o
+        administrador. Flujo: selecciona el tipo de reporte y lo
+        visualiza o exporta.
+\end{itemize}
+
+\newpage
+
+% ============================================================
+\section{Planilla Excel (Versión 1)}
+% ============================================================
+
+Como primera aproximación al problema, antes de construir la base de
+datos y el sistema web, el equipo diseñó una planilla de cálculo en
+Excel que resuelve el problema de forma autónoma, sin necesidad de
+programación. Esta planilla sirvió además como prototipo funcional para
+validar las reglas de puntuación antes de trasladarlas al motor de base
+de datos.
+
+\subsection{Estructura de hojas}
+
+La planilla \texttt{penca\_mundial\_v1.xlsx} se organiza en 6 hojas:
+
+\begin{itemize}[leftmargin=1.2cm]
+  \item \textbf{PORTADA:} instrucciones de uso y referencia rápida del
+        sistema de puntuación.
+  \item \textbf{PARTICIPANTES:} listado de jugadores de la penca.
+  \item \textbf{PARTIDOS:} los 48 partidos de la fase de grupos, con
+        fecha, estadio y grupo.
+  \item \textbf{RESULTADOS:} resultados reales, a completar por el
+        administrador al finalizar cada partido.
+  \item \textbf{PRONÓSTICOS:} matriz de pronósticos (participante ×
+        partido).
+  \item \textbf{PUNTAJES:} puntos calculados automáticamente por
+        fórmula.
+  \item \textbf{CLASIFICACIÓN:} tabla de posiciones, calculada por
+        fórmula a partir de la hoja PUNTAJES.
+\end{itemize}
+
+\subsection{Fórmulas principales}
+
+\textbf{Cálculo de puntos por pronóstico.} Compara el pronóstico del
+participante contra el resultado real e identifica automáticamente la
+categoría de acierto:
+
+\begin{lstlisting}[style=sql, caption={Lógica de puntuación (expresada en pseudo-Excel)}]
+=SI(Y(local_pron=local_real, visit_pron=visit_real), 3,
+  SI(Y(local_pron-visit_pron = local_real-visit_real,
+       local_pron <> local_real), 2,
+    SI(SIGNO(local_pron-visit_pron) = SIGNO(local_real-visit_real),
+       1, 0)))
+\end{lstlisting}
+
+\textbf{Puntos totales por participante.} Suma todos los puntajes
+obtenidos en la hoja PUNTAJES, ignorando los partidos sin resultado
+todavía (marcados con "—"):
+
+\begin{lstlisting}[style=sql]
+=SUMIF(PUNTAJES!C3:C51, "<>-")
+\end{lstlisting}
+
+\textbf{Posición en el ranking.} Asigna el puesto según el puntaje
+total, en orden descendente:
+
+\begin{lstlisting}[style=sql]
+=RANK(C3, C$3:C$12, 0)
+\end{lstlisting}
+
+\textbf{Porcentaje de acierto.} Calcula qué proporción de los
+pronósticos jugados obtuvo algún puntaje (mayor a 0):
+
+\begin{lstlisting}[style=sql]
+=SI(partidos_jugados=0, 0,
+  REDONDEAR((COUNTIF(rango,">0") / partidos_jugados) * 100, 1))
+\end{lstlisting}
+
+\subsection{Sistema de puntuación}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{lcl}
+\toprule
+\textbf{Tipo de acierto} & \textbf{Puntos} & \textbf{Condición} \\
+\midrule
+Resultado exacto & 3 & El marcador pronosticado coincide exactamente \\
+Diferencia de gol & 2 & La diferencia de goles es correcta (sin ser empate) \\
+Ganador / empate & 1 & Se predice correctamente quién gana o el empate \\
+Incorrecto & 0 & Ninguna de las condiciones anteriores se cumple \\
+\bottomrule
+\end{tabular}
+\caption{Sistema de puntuación de la penca}
+\end{table}
+
+\newpage
+
+% ============================================================
+\section{Diseño de la Base de Datos}
+% ============================================================
+
+Una vez validadas las reglas de negocio en Excel, el equipo diseñó una
+base de datos relacional en MySQL que permite que el sistema escale a
+muchos participantes y partidos sin depender de un archivo local.
+
+\subsection{Diagrama Entidad-Relación}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  table/.style={draw, rectangle, rounded corners, minimum width=3.2cm,
+                 minimum height=1cm, fill=verdeMundial!10, draw=verdeMundial},
+  every node/.style={font=\small}
+]
+\node[table] (part) at (0,4) {\textbf{PARTICIPANTES}};
+\node[table] (equipo) at (8,4) {\textbf{EQUIPOS}};
+\node[table] (partido) at (8,2) {\textbf{PARTIDOS}};
+\node[table] (resultado) at (8,0) {\textbf{RESULTADOS}};
+\node[table] (pronostico) at (0,2) {\textbf{PRONÓSTICOS}};
+\node[table] (puntaje) at (0,0) {\textbf{PUNTAJES}};
+
+\draw[-{Latex}] (part) -- (pronostico) node[midway, left, font=\tiny] {1:N};
+\draw[-{Latex}] (part) -- (puntaje) node[midway, left, font=\tiny] {1:N};
+\draw[-{Latex}] (partido) -- (pronostico) node[midway, above, font=\tiny] {1:N};
+\draw[-{Latex}] (partido) -- (puntaje) node[midway, above, font=\tiny] {1:N};
+\draw[-{Latex}] (partido) -- (resultado) node[midway, right, font=\tiny] {1:1};
+\draw[-{Latex}] (equipo) -- (partido) node[midway, right, font=\tiny] {1:N (x2)};
+\end{tikzpicture}
+\caption{Diagrama Entidad-Relación simplificado}
+\end{figure}
+
+\subsection{Modelo relacional}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{lll}
+\toprule
+\textbf{Tabla} & \textbf{Clave primaria} & \textbf{Claves foráneas} \\
+\midrule
+participantes & id\_participante & --- \\
+equipos       & id\_equipo       & --- \\
+partidos      & id\_partido      & id\_local, id\_visitante $\rightarrow$ equipos \\
+resultados    & id\_resultado    & id\_partido $\rightarrow$ partidos \\
+pronosticos   & id\_pronostico   & id\_participante, id\_partido \\
+puntajes      & id\_puntaje      & id\_participante, id\_partido \\
+\bottomrule
+\end{tabular}
+\caption{Modelo relacional: claves primarias y foráneas}
+\end{table}
+
+\subsection{Script de creación}
+
+\begin{lstlisting}[style=sql, caption={Extracto del script de creación de tablas (\texttt{01\_create\_db.sql})}]
+CREATE DATABASE IF NOT EXISTS penca_mundial2026
+  CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+USE penca_mundial2026;
+
+CREATE TABLE IF NOT EXISTS participantes (
+    id_participante INT AUTO_INCREMENT PRIMARY KEY,
+    nombre          VARCHAR(100)  NOT NULL,
+    email           VARCHAR(150)  NOT NULL UNIQUE,
+    password_hash   VARCHAR(255)  NOT NULL,
+    es_admin        BOOLEAN       NOT NULL DEFAULT FALSE,
+    fecha_registro  TIMESTAMP     NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    activo          BOOLEAN       NOT NULL DEFAULT TRUE
+);
+
+CREATE TABLE IF NOT EXISTS pronosticos (
+    id_pronostico    INT AUTO_INCREMENT PRIMARY KEY,
+    id_participante  INT NOT NULL,
+    id_partido       INT NOT NULL,
+    goles_local      TINYINT UNSIGNED NOT NULL,
+    goles_visitante  TINYINT UNSIGNED NOT NULL,
+    fecha_ingreso    TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    UNIQUE KEY uq_part_partido (id_participante, id_partido),
+    FOREIGN KEY (id_participante) REFERENCES participantes(id_participante),
+    FOREIGN KEY (id_partido) REFERENCES partidos(id_partido)
+);
+\end{lstlisting}
+
+\subsection{Vista de clasificación}
+
+Para resolver el cálculo de la clasificación general, se definió una
+vista SQL que se recalcula automáticamente cada vez que se consulta:
+
+\begin{lstlisting}[style=sql, caption={Vista \texttt{v\_ranking}}]
+CREATE OR REPLACE VIEW v_ranking AS
+SELECT
+    p.id_participante,
+    p.nombre,
+    COALESCE(SUM(pt.puntos), 0) AS total_puntos,
+    COUNT(CASE WHEN pt.tipo_acierto='exacto' THEN 1 END) AS exactos,
+    RANK() OVER (ORDER BY COALESCE(SUM(pt.puntos), 0) DESC) AS posicion
+FROM participantes p
+LEFT JOIN puntajes pt ON p.id_participante = pt.id_participante
+WHERE p.activo = TRUE AND p.es_admin = FALSE
+GROUP BY p.id_participante, p.nombre;
+\end{lstlisting}
+
+\newpage
+
+% ============================================================
+\section{Diseño del Software (Python)}
+% ============================================================
+
+\subsection{Arquitectura general}
+
+El backend está desarrollado en Python utilizando el micro-framework
+\textbf{Flask}, que expone una API REST consumida por la interfaz web.
+El sistema se organiza en cuatro módulos:
+
+\begin{itemize}[leftmargin=1.2cm]
+  \item \texttt{models.py} — define las estructuras de datos del
+        sistema.
+  \item \texttt{db\_connection.py} — administra la conexión a MySQL.
+  \item \texttt{penca.py} — contiene la lógica de negocio (registro,
+        pronósticos, cálculo de puntajes, ranking).
+  \item \texttt{app.py} — define las rutas Flask (API REST) y sirve la
+        interfaz web.
+\end{itemize}
+
+\subsection{Estructuras de datos}
+
+Se utilizan \textbf{dataclasses} para modelar las entidades, y
+estructuras nativas de Python (listas, diccionarios) para mantener
+información en memoria durante la ejecución:
+
+\begin{lstlisting}[style=python, caption={Estructuras de datos principales (\texttt{models.py})}]
+from dataclasses import dataclass
+from typing import Optional, List, Dict
+
+@dataclass
+class Participante:
+    nombre: str
+    email: str
+    password_hash: str
+    id: Optional[int] = None
+    activo: bool = True
+
+@dataclass
+class Pronostico:
+    id_participante: int
+    id_partido: int
+    goles_local: int
+    goles_visitante: int
+
+# Lista de participantes cargados en sesión
+participantes_cache: List[Participante] = []
+
+# Matriz de pronósticos: matriz[id_participante][id_partido]
+matriz_pronosticos: Dict[int, Dict[int, Pronostico]] = {}
+
+# Ranking en memoria: {id_participante: total_puntos}
+ranking_cache: Dict[int, int] = {}
+\end{lstlisting}
+
+\subsection{Función de cálculo de puntaje}
+
+Esta es la función central del sistema: traduce las reglas de la penca
+a código Python puro, lo que permite testearla de forma aislada.
+
+\begin{lstlisting}[style=python, caption={Cálculo de puntaje (\texttt{penca.py})}]
+def calcular_puntaje(gl_pron, gv_pron, gl_real, gv_real):
+    """
+    Calcula puntos segun las reglas de la penca:
+      3 pts -> resultado exacto
+      2 pts -> diferencia de goles correcta (y no es empate)
+      1 pt  -> ganador o empate correcto
+      0 pts -> incorrecto
+    """
+    if gl_pron == gl_real and gv_pron == gv_real:
+        return 3, 'exacto'
+
+    diff_pron = gl_pron - gv_pron
+    diff_real = gl_real - gv_real
+    if diff_pron == diff_real and diff_pron != 0:
+        return 2, 'diferencia'
+
+    signo_pron = (1 if gl_pron > gv_pron else
+                 (-1 if gl_pron < gv_pron else 0))
+    signo_real = (1 if gl_real > gv_real else
+                 (-1 if gl_real < gv_real else 0))
+    if signo_pron == signo_real:
+        return 1, 'ganador'
+
+    return 0, 'incorrecto'
+\end{lstlisting}
+
+\subsection{Registro de participantes}
+
+\begin{lstlisting}[style=python, caption={Registro con hash de contraseña}]
+import hashlib
+
+def hash_password(password):
+    return hashlib.sha256(password.encode('utf-8')).hexdigest()
+
+def registrar_participante(nombre, email, password):
+    if len(password) < 6:
+        return False, "La contraseña debe tener al menos 6 caracteres."
+    pwd_hash = hash_password(password)
+    try:
+        cur = db.get_cursor()
+        cur.execute(
+            "INSERT INTO participantes (nombre, email, password_hash) "
+            "VALUES (%s, %s, %s)",
+            (nombre.strip(), email.strip().lower(), pwd_hash)
+        )
+        return True, f"Participante '{nombre}' registrado."
+    except Exception as e:
+        if 'Duplicate entry' in str(e):
+            return False, f"El email '{email}' ya esta registrado."
+        return False, f"Error al registrar: {e}"
+\end{lstlisting}
+
+\newpage
+
+% ============================================================
+\section{Interfaz Web}
+% ============================================================
+
+La interfaz se desarrolló con HTML5, CSS3 y JavaScript puro (sin
+frameworks), comunicándose con el backend mediante la API REST de
+Flask a través de \texttt{fetch()}.
+
+\subsection{Páginas del sitio}
+
+\begin{itemize}[leftmargin=1.2cm]
+  \item \textbf{index.html} — página principal, con estadísticas
+        generales y próximos partidos.
+  \item \textbf{pronosticos.html} — formulario para ingresar
+        pronósticos, con filtros por grupo y por estado.
+  \item \textbf{clasificacion.html} — tabla de posiciones con podio y
+        barra de porcentaje de acierto.
+  \item \textbf{admin.html} — panel restringido para ingresar
+        resultados reales.
+\end{itemize}
+
+\subsection{Formulario de pronóstico}
+
+\begin{lstlisting}[style=html, caption={Fragmento de \texttt{pronosticos.js}: envío de pronóstico}]
+async function guardarPronostico(idPartido) {
+  const gl = document.getElementById(`gl-${idPartido}`).value;
+  const gv = document.getElementById(`gv-${idPartido}`).value;
+
+  const resp = await fetch('/api/pronostico', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({
+      id_partido: idPartido,
+      goles_local: parseInt(gl),
+      goles_visitante: parseInt(gv)
+    })
+  });
+  const data = await resp.json();
+  // Actualiza el mensaje en pantalla con el resultado
+}
+\end{lstlisting}
+
+\subsection{Actualización automática del ranking}
+
+La página de clasificación se refresca sola cada 30 segundos sin
+recargar el navegador, consultando la API REST:
+
+\begin{lstlisting}[style=html, caption={Fragmento de \texttt{ranking.js}}]
+async function cargarRanking() {
+  const ranking = await API.ranking();
+  renderPodio(ranking);
+  renderTabla(ranking);
+}
+
+cargarRanking();
+setInterval(cargarRanking, 30000);
+\end{lstlisting}
+
+% --- Espacio reservado para capturas ---
+\subsection{Capturas de pantalla}
+
+\textit{(Esta sección se completa con capturas reales del sistema en
+funcionamiento. Reemplazar las siguientes líneas por
+\texttt{\textbackslash includegraphics} una vez tomadas las imágenes.)}
+
+\begin{figure}[H]
+\centering
+\fbox{\parbox{10cm}{\centering \vspace{2cm} Captura: página principal (index.html) \vspace{2cm}}}
+\caption{Página principal del sistema}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\fbox{\parbox{10cm}{\centering \vspace{2cm} Captura: formulario de pronósticos \vspace{2cm}}}
+\caption{Formulario para ingresar pronósticos}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\fbox{\parbox{10cm}{\centering \vspace{2cm} Captura: tabla de clasificación \vspace{2cm}}}
+\caption{Tabla de clasificación con podio}
+\end{figure}
+
+\newpage
+
+% ============================================================
+\section{Inteligencia Artificial}
+% ============================================================
+
+El equipo incorporó la IA en dos niveles: como \textbf{herramienta de
+desarrollo} (uso de asistentes de IA para generar y depurar código) y
+como \textbf{funcionalidad propuesta dentro del propio sistema}, pensada
+para mejorar la experiencia de los participantes.
+
+\subsection{Funcionalidades propuestas}
+
+\begin{itemize}[leftmargin=1.2cm]
+  \item \textbf{Predicción automática de resultados.} Un modelo simple
+        (por ejemplo, regresión logística con \texttt{scikit-learn})
+        que sugiera un marcador probable a partir de estadísticas
+        históricas de los equipos, antes de que el usuario ingrese su
+        propio pronóstico.
+  \item \textbf{Estadísticas inteligentes.} Detectar patrones en los
+        pronósticos de cada participante (por ejemplo, tendencia a
+        sobreestimar goles) y mostrarlos como retroalimentación.
+  \item \textbf{Análisis de probabilidades.} Calcular probabilidades de
+        victoria/empate/derrota usando un sistema de \textit{Elo
+        Rating} adaptado al fútbol, a partir de resultados históricos.
+  \item \textbf{Recomendaciones personalizadas.} Mensajes generados a
+        partir del historial de aciertos de cada participante.
+\end{itemize}
+
+\subsection{Función de predicción implementada}
+
+Como prueba de concepto, se implementó una función que estima la
+probabilidad de resultado de un partido en base al promedio histórico
+de goles de cada selección. Esta función puede invocarse desde el panel
+de pronósticos para sugerir un marcador antes de que el participante
+confirme el suyo.
+
+\begin{lstlisting}[style=python, caption={Predicción simple basada en promedio de goles}]
+def predecir_resultado(promedio_gf_local, promedio_gc_local,
+                       promedio_gf_visit, promedio_gc_visit):
+    """
+    Estima un marcador sugerido combinando el promedio de
+    goles a favor de un equipo con el promedio de goles en
+    contra del rival.
+    """
+    gl_estimado = round((promedio_gf_local + promedio_gc_visit) / 2)
+    gv_estimado = round((promedio_gf_visit + promedio_gc_local) / 2)
+    return gl_estimado, gv_estimado
+\end{lstlisting}
+
+\newpage
+
+% ============================================================
+\section{Organización en GitHub}
+% ============================================================
+
+\subsection{Estructura de carpetas}
+
+\begin{lstlisting}[basicstyle=\ttfamily\footnotesize, frame=single, backgroundcolor=\color{fondoCodigo}]
+penca-mundial-2026/
+|-- docs/                  Documentacion y LaTeX
+|   |-- informe.tex
+|   `-- img/
+|-- database/              Scripts SQL
+|   |-- 01_create_db.sql
+|   `-- 02_insert_data.sql
+|-- python/                Backend Flask
+|   |-- app.py
+|   |-- db_connection.py
+|   |-- models.py
+|   |-- penca.py
+|   `-- requirements.txt
+|-- web/                   Interfaz HTML/CSS/JS
+|   |-- index.html
+|   |-- pronosticos.html
+|   |-- clasificacion.html
+|   |-- admin.html
+|   |-- css/estilos.css
+|   `-- js/
+|-- excel/
+|   `-- penca_mundial_v1.xlsx
+|-- README.md
+`-- .gitignore
+\end{lstlisting}
+
+\subsection{Flujo de trabajo colaborativo}
+
+\begin{itemize}[leftmargin=1.2cm]
+  \item Cada integrante trabaja sobre una rama propia
+        (\texttt{feature/nombre-tarea}) y la fusiona a \texttt{develop}
+        mediante \textit{Pull Request}.
+  \item Los mensajes de commit siguen el formato convencional:
+        \texttt{feat: ...}, \texttt{fix: ...}, \texttt{docs: ...}.
+  \item Las tareas pendientes se registran como \textit{Issues} con
+        etiquetas (\texttt{bug}, \texttt{feature}, \texttt{docs}) y se
+        asignan a un integrante.
+  \item Se definieron hitos (\textit{milestones}): Entrega parcial 1
+        (Base de datos + Python), Entrega parcial 2 (Web + Excel) y
+        Entrega final (proyecto integrado).
+\end{itemize}
+
+\newpage
+
+% ============================================================
+\section{Conclusiones}
+% ============================================================
+
+El desarrollo de este proyecto permitió al equipo aplicar de forma
+integrada los contenidos trabajados durante el curso: diseño de bases
+de datos relacionales, programación en Python, desarrollo web y trabajo
+colaborativo con control de versiones.
+
+Uno de los principales desafíos fue mantener la coherencia entre las
+distintas capas del sistema: las reglas de puntuación debían comportarse
+exactamente igual en la planilla Excel, en las fórmulas SQL y en el
+código Python, lo que obligó al equipo a documentar con precisión la
+lógica de negocio antes de implementarla en cada tecnología.
+
+Como trabajo futuro, se plantea:
+
+\begin{itemize}[leftmargin=1.2cm]
+  \item Incorporar las fases eliminatorias del Mundial (octavos, cuartos,
+        semifinal y final) al sistema de pronósticos.
+  \item Implementar completamente el modelo de predicción con IA descrito
+        en la Sección 7.
+  \item Agregar notificaciones por correo electrónico antes de cada
+        partido.
+  \item Desplegar el sistema en un servidor accesible públicamente para
+        que todos los participantes puedan usarlo desde sus celulares.
+\end{itemize}
+
+\newpage
+
+% ============================================================
+\section{Bibliografía}
+% ============================================================
+
+\begin{itemize}[leftmargin=1.2cm]
+  \item MySQL 8.0 Reference Manual. \url{https://dev.mysql.com/doc/}
+  \item Python Software Foundation. \textit{Python 3 Documentation}.
+        \url{https://docs.python.org/3/}
+  \item Pallets Projects. \textit{Flask Documentation}.
+        \url{https://flask.palletsprojects.com/}
+  \item FIFA. \textit{FIFA World Cup 26 — Official Site}.
+        \url{https://www.fifa.com/worldcup}
+  \item Mozilla Developer Network. \textit{Web APIs — Fetch API}.
+        \url{https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API}
+  \item Microsoft. \textit{Funciones de Excel (por categoría)}.
+        \url{https://support.microsoft.com/es-es/excel}
+\end{itemize}
+
+\end{document}
